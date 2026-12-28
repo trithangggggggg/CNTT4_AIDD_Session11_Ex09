@@ -1,0 +1,35 @@
+=== 1. Thêm 4 test giữ hành vi (xanh ngay) ===
+$ npm test
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+
+=== 2. Làm hỏng từng chỗ để xác nhận 4 test mới đều chuyển đỏ ===
+
+--- Mutation 1: Bỏ lọc WHERE b.owner = ? ---
+✖ GET /api/bookings?owner= lọc đúng lịch theo người đặt (223.8781ms)
+✔ GET /api/rooms?date= chỉ trả bookedSlots của lịch đang đặt, bỏ qua lịch đã hủy (29.5192ms)
+✔ POST /api/bookings lặp hàng tuần với skipConflicts: true bỏ qua tuần trùng và tạo các tuần trống (14.2607ms)
+✔ PATCH /api/bookings/:id/cancel với scope following chỉ hủy từ buổi đó trở đi trong chuỗi (21.0608ms)
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+
+--- Mutation 2: Bỏ AND status = 'booked' trong GET /api/rooms?date= ---
+✖ GET /api/rooms?date= chỉ trả bookedSlots của lịch đang đặt, bỏ qua lịch đã hủy (25.2419ms)
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+
+--- Mutation 3: Bỏ && !skipConflicts trong POST /api/bookings ---
+✖ POST /api/bookings lặp hàng tuần với skipConflicts: true bỏ qua tuần trùng và tạo các tuần trống (8.9055ms)
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1
+
+--- Mutation 4: Đổi date >= ? thành date >= '0000-00-00' trong hủy scope following ---
+✖ PATCH /api/bookings/:id/cancel với scope following chỉ hủy từ buổi đó trở đi trong chuỗi (15.4098ms)
+ℹ tests 4
+ℹ pass 3
+ℹ fail 1

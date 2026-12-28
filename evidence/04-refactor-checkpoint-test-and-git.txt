@@ -1,0 +1,36 @@
+=== NPM TEST (sau khi tách server/bookings.js) ===
+> test
+> node --test
+
+✔ đặt được một lịch hợp lệ (218.2408ms)
+✔ giờ kết thúc không sau giờ bắt đầu thì bị từ chối (4.0024ms)
+✔ đặt chồng giờ cùng phòng bị từ chối (15.0159ms)
+✔ hai lịch liền kề đều được nhận (14.5357ms)
+✔ chuỗi lặp trùng một tuần thì báo ngày trùng, chưa lưu gì (13.0736ms)
+✔ đặt lặp 3 tuần tạo đúng 3 buổi cách nhau 7 ngày (7.7773ms)
+✔ hủy lịch chỉ đổi trạng thái, không xóa dòng (17.3715ms)
+✔ hủy lịch không tồn tại trả 404 (3.3067ms)
+✔ hủy lịch đã qua bị từ chối, lịch vẫn "Đã đặt" (10.6631ms)
+✔ GET /api/bookings?owner= lọc đúng lịch theo người đặt (218.987ms)
+✔ GET /api/rooms?date= chỉ trả bookedSlots của lịch đang đặt, bỏ qua lịch đã hủy (32.7323ms)
+✔ POST /api/bookings lặp hàng tuần với skipConflicts: true bỏ qua tuần trùng và tạo các tuần trống (12.3622ms)
+✔ PATCH /api/bookings/:id/cancel với scope following chỉ hủy từ buổi đó trở đi trong chuỗi (16.6622ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.6839
+
+=== GIT STATUS ===
+On branch main
+Changes not staged for commit:
+	modified:   server/index.js
+
+Untracked files:
+	server/bookings.js
+
+=== GIT DIFF --STAT -- TESTS ===
+(empty - khong sua tep test)
